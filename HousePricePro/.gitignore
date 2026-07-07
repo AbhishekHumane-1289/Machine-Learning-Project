@@ -1,0 +1,19 @@
+# Exclude the virtual environment (CRUCIAL)
+.venv/
+venv/
+ENV/
+
+# Exclude Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Exclude Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Exclude local environment/config files (if you ever use them)
+.env
+
+# Optional: Large data files (uncomment by removing '#' if your data folder is massive)
+# data/

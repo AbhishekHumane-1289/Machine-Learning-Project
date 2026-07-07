@@ -1,0 +1,9 @@
+{
+  "mae": 40335.45,
+  "rmse": 59037.4,
+  "r2": 0.9646,
+  "n_train": 4800,
+  "n_test": 1200,
+  "train_time_seconds": 1.55,
+  "currency": "CAD"
+}

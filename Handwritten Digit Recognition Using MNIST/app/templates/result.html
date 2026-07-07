@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Result — DigitSlate</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="{{ url_for('home') }}" class="brand"><span class="brand-mark">7</span>DigitSlate</a>
+  <div class="nav-links">
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('predict') }}">Predict</a>
+    <a href="{{ url_for('about') }}">About</a>
+  </div>
+</nav>
+
+<main class="result-page">
+  {% if error %}
+  <div class="result-card error-card">
+    <span class="result-icon">✕</span>
+    <h2>Something went wrong</h2>
+    <p>{{ error }}</p>
+    <a href="{{ url_for('predict') }}" class="btn btn-primary">Try again</a>
+  </div>
+  {% else %}
+  <div class="result-card">
+    {% if low_confidence %}
+    <div class="notice notice-warning" style="margin-bottom: 1.5rem;">
+      ⚠ Low confidence — this prediction is uncertain. Try a clearer, bolder digit on a plain background.
+    </div>
+    {% endif %}
+    <div class="result-top">
+      <img src="{{ image_path }}" alt="Uploaded digit" class="result-image">
+      <div class="result-summary">
+        <p class="eyebrow">Prediction</p>
+        <div class="result-digit">{{ digit }}</div>
+        <div class="confidence-bar-track">
+          <div class="confidence-bar-fill" style="width: {{ confidence }}%"></div>
+        </div>
+        <p class="confidence-label">{{ confidence }}% confident</p>
+      </div>
+    </div>
+
+    <h3 class="probs-heading">Full probability distribution</h3>
+    <div class="probs-grid">
+      {% for digit_class, prob in probabilities.items() %}
+      <div class="prob-row">
+        <span class="prob-class">{{ digit_class }}</span>
+        <div class="prob-track">
+          <div class="prob-fill" style="width: {{ prob }}%"></div>
+        </div>
+        <span class="prob-value">{{ prob }}%</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <a href="{{ url_for('predict') }}" class="btn btn-ghost btn-block">Predict another digit</a>
+  </div>
+  {% endif %}
+</main>
+
+<footer class="site-footer">
+  <p>DigitSlate — a handwritten digit recognition project built on TensorFlow, Keras & Flask.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "categorical": [
+    "city",
+    "property_type"
+  ],
+  "numeric": [
+    "area_sqft",
+    "bedrooms",
+    "bathrooms",
+    "age_years",
+    "garage_spaces"
+  ],
+  "target": "price",
+  "currency": "GBP",
+  "categorical_values": {
+    "city": [
+      "Birmingham",
+      "Bristol",
+      "Cambridge",
+      "Edinburgh",
+      "Leeds",
+      "Liverpool",
+      "London",
+      "Manchester"
+    ],
+    "property_type": [
+      "Detached",
+      "Flat/Apartment",
+      "Semi-Detached",
+      "Terraced"
+    ]
+  },
+  "numeric_ranges": {
+    "area_sqft": [
+      376.0,
+      2034.0,
+      975.0
+    ],
+    "bedrooms": [
+      1.0,
+      6.0,
+      3.0
+    ],
+    "bathrooms": [
+      1.0,
+      5.0,
+      2.0
+    ],
+    "age_years": [
+      0.0,
+      99.0,
+      49.0
+    ],
+    "garage_spaces": [
+      0.0,
+      3.0,
+      1.0
+    ]
+  }
+}

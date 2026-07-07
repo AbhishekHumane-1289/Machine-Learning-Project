@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — DigitSlate</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="{{ url_for('home') }}" class="brand"><span class="brand-mark">7</span>DigitSlate</a>
+  <div class="nav-links">
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('predict') }}">Predict</a>
+    <a href="{{ url_for('about') }}">About</a>
+  </div>
+</nav>
+
+<main class="about-page">
+  <div class="section-heading">
+    <span class="eyebrow">About the project</span>
+    <h2>How DigitSlate reads a digit</h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>1. Dataset</h3>
+      <p>Trained on MNIST: 60,000 training images and 10,000 test images of handwritten digits (0–9), each 28×28 pixels, grayscale.</p>
+    </div>
+    <div class="about-card">
+      <h3>2. Architecture</h3>
+      <p>Flatten → Dense(256, ReLU) → Dropout → Dense(128, ReLU) → Dropout → Dense(64, ReLU) → Dense(10, Softmax), trained with the Adam optimizer and categorical cross-entropy loss.</p>
+    </div>
+    <div class="about-card">
+      <h3>3. Preprocessing</h3>
+      <p>Uploaded photos go through grayscale conversion, denoising, Otsu thresholding, color inversion, bounding-box centering, padding, and resizing to match MNIST's format.</p>
+    </div>
+    <div class="about-card">
+      <h3>4. Serving</h3>
+      <p>The trained Keras model is loaded once and cached in memory by a Flask app, which exposes upload and canvas-drawing prediction endpoints.</p>
+    </div>
+  </div>
+
+  {% if history_records %}
+  <div class="section-heading" style="margin-top: 4rem;">
+    <span class="eyebrow">Prediction log</span>
+    <h2>Recent predictions</h2>
+  </div>
+  <table class="history-table">
+    <thead>
+      <tr><th>Timestamp</th><th>File</th><th>Predicted Digit</th><th>Confidence</th></tr>
+    </thead>
+    <tbody>
+      {% for row in history_records %}
+      <tr>
+        <td>{{ row['timestamp'] }}</td>
+        <td>{{ row['filename'] }}</td>
+        <td>{{ row['predicted_digit'] }}</td>
+        <td>{{ row['confidence'] }}%</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</main>
+
+<footer class="site-footer">
+  <p>DigitSlate — a handwritten digit recognition project built on TensorFlow, Keras & Flask.</p>
+</footer>
+
+</body>
+</html>

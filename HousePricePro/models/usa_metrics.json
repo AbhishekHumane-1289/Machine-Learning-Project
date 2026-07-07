@@ -1,0 +1,9 @@
+{
+  "mae": 38249.73,
+  "rmse": 56200.51,
+  "r2": 0.7637,
+  "n_train": 16265,
+  "n_test": 4067,
+  "train_time_seconds": 6.15,
+  "currency": "USD"
+}

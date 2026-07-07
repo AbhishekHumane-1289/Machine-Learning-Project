@@ -1,0 +1,11 @@
+# Ignore any virtual environment folder anywhere in this directory tree
+**/.venv/
+**/venv/
+**/ENV/
+
+# Ignore Python cache files everywhere
+**/__pycache__/
+**/*.pyc
+
+# Ignore notebook checkpoints everywhere
+**/.ipynb_checkpoints/

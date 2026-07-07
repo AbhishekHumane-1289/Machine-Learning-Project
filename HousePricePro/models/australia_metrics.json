@@ -1,0 +1,9 @@
+{
+  "mae": 39875.63,
+  "rmse": 55934.38,
+  "r2": 0.9419,
+  "n_train": 4800,
+  "n_test": 1200,
+  "train_time_seconds": 1.54,
+  "currency": "AUD"
+}

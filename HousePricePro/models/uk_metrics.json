@@ -1,0 +1,9 @@
+{
+  "mae": 30587.14,
+  "rmse": 44730.01,
+  "r2": 0.9463,
+  "n_train": 4800,
+  "n_test": 1200,
+  "train_time_seconds": 1.56,
+  "currency": "GBP"
+}

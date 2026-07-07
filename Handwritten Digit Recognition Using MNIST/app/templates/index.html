@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DigitSlate — Handwritten Digit Recognition</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="{{ url_for('home') }}" class="brand">
+    <span class="brand-mark">7</span>DigitSlate
+  </a>
+  <div class="nav-links">
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('predict') }}">Predict</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode">◐</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="chalk-grid" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="eyebrow">MNIST · Neural Network · Flask</p>
+    <h1>Draw a digit.<br>Watch a network read it.</h1>
+    <p class="hero-sub">
+      A fully-connected neural network trained on 60,000 handwritten digits,
+      served through a Flask app. Upload a photo of a digit or draw one directly
+      on the canvas and get an instant prediction with a full confidence breakdown.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('predict') }}" class="btn btn-primary">Try it now</a>
+      <a href="{{ url_for('about') }}" class="btn btn-ghost">How it works</a>
+    </div>
+    {% if not model_ready %}
+    <div class="notice notice-warning">
+      ⚠ Model not found yet. Run <code>python -m src.main --mode full</code> to train it.
+    </div>
+    {% endif %}
+  </div>
+</header>
+
+{% if show_upload or True %}
+<main class="predict-section" id="predict">
+  <div class="section-heading">
+    <span class="eyebrow">01 — Upload</span>
+    <h2>Show it a digit</h2>
+  </div>
+
+  <div class="predict-grid">
+    <form action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data" class="upload-card" id="upload-form">
+      <div class="dropzone" id="dropzone">
+        <input type="file" name="file" id="file-input" accept=".png,.jpg,.jpeg,.bmp" hidden>
+        <div class="dropzone-inner" id="dropzone-inner">
+          <span class="dropzone-icon">✎</span>
+          <p><strong>Drag & drop</strong> a digit image here</p>
+          <p class="muted">or click to browse — PNG, JPG, JPEG, BMP up to 8MB</p>
+        </div>
+        <img id="preview-image" class="preview-image" hidden>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Predict Digit</button>
+    </form>
+
+    <div class="canvas-card">
+      <p class="canvas-label">Or draw a digit</p>
+      <canvas id="draw-canvas" width="280" height="280"></canvas>
+      <div class="canvas-actions">
+        <button type="button" class="btn btn-ghost" id="clear-canvas">Clear</button>
+        <button type="button" class="btn btn-primary" id="predict-canvas-btn">Predict</button>
+      </div>
+      <div id="canvas-result" class="canvas-result" hidden>
+        <div class="canvas-result-digit" id="canvas-digit">–</div>
+        <div class="canvas-result-confidence" id="canvas-confidence"></div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endif %}
+
+<section class="features">
+  <div class="section-heading">
+    <span class="eyebrow">02 — Under the hood</span>
+    <h2>What's happening when you hit predict</h2>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <span class="feature-num">Grayscale</span>
+      <h3>Preprocess</h3>
+      <p>Your image is converted to grayscale, denoised, thresholded, inverted if needed, centered, padded, and resized to 28×28 — exactly like MNIST's own digits.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-num">Dense·256·128·64</span>
+      <h3>Predict</h3>
+      <p>A fully-connected network with dropout regularization runs the 784-pixel input through three hidden layers to a 10-way softmax.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-num">Softmax</span>
+      <h3>Explain</h3>
+      <p>You don't just get a digit — you get the full probability distribution across all ten classes, so you can see how confident the model really was.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>DigitSlate — a handwritten digit recognition project built on TensorFlow, Keras & Flask.</p>
+  <p class="muted">MNIST dataset · Educational / portfolio project</p>
+</footer>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
